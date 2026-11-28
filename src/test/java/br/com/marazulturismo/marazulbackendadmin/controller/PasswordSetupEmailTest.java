@@ -50,7 +50,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 class PasswordSetupEmailTest {
 
     private static final long TOKEN_EXPIRATION_MS = 15L * 60 * 1000;
-    private static final String DEFINE_PASSWORD_LINK = "http://localhost:3000/define-password?token=";
+    private static final String DEFINE_PASSWORD_LINK = "http://localhost:3000/redefinir-senha?token=";
 
     @MockitoBean
     private JavaMailSender mailSender;
@@ -269,7 +269,7 @@ class PasswordSetupEmailTest {
         ArgumentCaptor<MimeMessage> captor = ArgumentCaptor.forClass(MimeMessage.class);
         verify(mailSender, timeout(5000)).send(captor.capture());
         String resetToken = collaboratorRepository.findByEmail("recuperar@marazul.test").orElseThrow().getResetToken();
-        assertBrandedEmail(captor.getValue(), "http://localhost:3000/reset-password?token=" + resetToken,
+        assertBrandedEmail(captor.getValue(), "http://localhost:3000/redefinir-senha?token=" + resetToken,
                 "Redefinir minha senha");
     }
 

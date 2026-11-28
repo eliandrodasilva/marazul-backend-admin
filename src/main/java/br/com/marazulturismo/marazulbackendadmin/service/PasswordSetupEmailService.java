@@ -66,6 +66,6 @@ public class PasswordSetupEmailService {
             baseUrl = baseUrl.substring(0, baseUrl.length() - 1);
         }
 
-        return baseUrl + "/define-password?token=" + token;
+        return baseUrl + "/redefinir-senha?token=" + token;
     }
 }

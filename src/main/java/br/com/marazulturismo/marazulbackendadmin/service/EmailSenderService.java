@@ -33,12 +33,13 @@ public class EmailSenderService {
     @Autowired
     private TemplateEngine templateEngine;
 
-    @Value("${spring.mail.username}")
+    @Value("${spring.mail.properties.mail.smtp.from:${spring.mail.username}}")
     private String fromEmail;
 
 
     public void sendEmail(String recipient, String subject, String message){
         SimpleMailMessage email = new SimpleMailMessage();
+        email.setFrom(fromEmail);
         email.setTo(recipient);
         email.setSubject(subject);
         email.setText(message);
